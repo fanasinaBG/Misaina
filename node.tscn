@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://dhhtqtnmnrog5"]
+
+[ext_resource type="PackedScene" uid="uid://cv4kg1ddp0i3l" path="res://body.tscn" id="1_sy5k4"]
+[ext_resource type="PackedScene" uid="uid://cmjhuvu77q0ss" path="res://rindrina.tscn" id="2_j2q8x"]
+[ext_resource type="MeshLibrary" uid="uid://cqovc2caq1jcb" path="res://mesh_library/mesh_map.tres" id="3_112p8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nxiqb"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sy5k4"]
+size = Vector3(60, 2, 60)
+
+[node name="Main" type="Node"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_nxiqb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_sy5k4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.022233637, 0.9997528, 0, -0.9997528, 0.022233637, 0, 14.848019, 0.10481453)
+shadow_enabled = true
+
+[node name="body" parent="." instance=ExtResource("1_sy5k4")]
+transform = Transform3D(0.99994075, 0, -0.0108906925, 0, 1, 0, 0.0108906925, 0, 0.99994075, 0, 0, 0)
+
+[node name="Node3D" parent="." instance=ExtResource("2_j2q8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.650503, 0.4583993, -10.482803)
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("3_112p8")
+cell_size = Vector3(1, 1, 1)
+collision_layer = 4
+collision_mask = 7
+data = {
+"cells": PackedInt32Array(15, 14, 0, 15, 13, 0, 15, 12, 0, 15, 11, 0, 15, 10, 0, 65551, 10, 0, -65520, 1, 0)
+}
+metadata/_editor_floor_ = Vector3(0, -1, 0)

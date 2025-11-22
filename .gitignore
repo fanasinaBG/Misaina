@@ -1,0 +1,26 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+# Godot-specific directories
+.import/
+.export/
+
+# Ignore imported resources
+*.import
+
+# Mono C# (ignore si tu n'utilises pas C#)
+.mono/
+*.csproj
+*.sln
+
+# Temporary files
+*.tmp
+*.temp
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Build / Export files
+bin/
+export_presets.cfg

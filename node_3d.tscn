@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://c5swscr85a2bk"]
+
+[ext_resource type="Script" uid="uid://blpg4p047ex1j" path="res://node_3d.gd" id="1_a202f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_a202f"]
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_a202f")
+
+[node name="Snowman" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9991082, -0.042224586, 0, 0.042224586, 0.9991082, 0.01628232, 0.32519102, -0.62300444)
+
+[node name="arm" type="MeshInstance3D" parent="Snowman"]
+transform = Transform3D(2.7054665, 0, 0, 0, 0.32612783, 0, 0, 0, 0.55257815, 0.008403957, 1.9399664, 0)
+mesh = SubResource("BoxMesh_4xowi")
+skeleton = NodePath("../..")
+
+[node name="legs" type="MeshInstance3D" parent="Snowman"]
+transform = Transform3D(3.0495236, 0, 0, 0, 2.949, 0, 0, 0, 3.0052595, 0, 0, 0)
+mesh = SubResource("SphereMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="torso" type="MeshInstance3D" parent="Snowman"]
+transform = Transform3D(1.8857411, 0, 0, 0, 1.8560904, 0, 0, 0, 1.8313254, 0, 1.7403002, 0)
+mesh = SubResource("SphereMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="Head" type="MeshInstance3D" parent="Snowman"]
+transform = Transform3D(0.92603314, 0, 0, 0, 0.89693683, 0, 0, 0, 1.008605, 0, 2.8717551, 0)
+mesh = SubResource("SphereMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.8276577, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9917541, 0.0047854884, 0.12806581, -0.01976727, 0.99305576, 0.115971744, -0.1266215, -0.117546976, 0.98496175, 0, 5.253264, 4.59206)
+fov = 78.2

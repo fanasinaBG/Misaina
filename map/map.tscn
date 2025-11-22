@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://cddpii8e8flvt"]
+
+[ext_resource type="PackedScene" uid="uid://csbc140q8sdbv" path="res://glb/map.glb" id="1_hgrid"]
+
+[node name="map" instance=ExtResource("1_hgrid")]

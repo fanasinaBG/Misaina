@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctprrc3f1vjhr"]
+
+[ext_resource type="MeshLibrary" path="res://MeshLibrary.tres" id="1_lq4m8"]
+
+[node name="GridMap" type="GridMap"]
+mesh_library = ExtResource("1_lq4m8")
+cell_center_y = false
+bake_navigation = true
